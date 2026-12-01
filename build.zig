@@ -569,7 +569,7 @@ const TestSpec = struct {
 
 const InstalledExecutable = struct {
     step: *std.Build.Step.InstallArtifact,
-    path: []const u8,
+    path: std.Build.LazyPath,
 };
 
 pub fn build(b: *std.Build) void {
@@ -846,7 +846,7 @@ pub fn build(b: *std.Build) void {
             &.{"tests/unit"},
         );
         const installed = installExecutable(b, exe, "tests", spec.install_name);
-        const run = b.addSystemCommand(&.{installed.path});
+        const run = b.addRunFile(installed.path);
         run.step.dependOn(&install_mfem.step);
         run.step.dependOn(&install_repo_data.step);
         run.step.dependOn(&install_test_fixture_data.step);
@@ -854,7 +854,7 @@ pub fn build(b: *std.Build) void {
         run.step.dependOn(&install_miniapps_nurbs_fixtures.step);
         run.step.dependOn(&install_miniapps_multidomain_fixtures.step);
         run.step.dependOn(&installed.step.step);
-        run.setCwd(b.path("zig-out/bin/tests"));
+        run.setCwd(b.graph.path(.install_bin, "tests"));
         run.stdio = .inherit;
         test_step.dependOn(&run.step);
     }
@@ -881,7 +881,7 @@ fn configureMfemModule(
 fn addCppExecutable(
     b: *std.Build,
     target: std.Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.builtin.Optimize,
     generated_config_dir: std.Build.LazyPath,
     arkode_dep: *std.Build.Dependency,
     mfem: *std.Build.Step.Compile,
@@ -913,7 +913,7 @@ fn addCppExecutable(
 fn addCExecutable(
     b: *std.Build,
     target: std.Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.builtin.Optimize,
     generated_config_dir: std.Build.LazyPath,
     arkode_dep: *std.Build.Dependency,
     mfem: *std.Build.Step.Compile,
@@ -976,7 +976,7 @@ fn installExecutableStem(
     });
     return .{
         .step = step,
-        .path = b.getInstallPath(.bin, rel_path),
+        .path = b.graph.path(.install_bin, rel_path),
     };
 }
 
@@ -1036,7 +1036,8 @@ fn appendCppSourcesUnder(
     list: *std.array_list.Managed([]const u8),
     dir_path: []const u8,
 ) !void {
-    var dir = try std.Io.Dir.cwd().openDir(io, b.pathFromRoot(dir_path), .{ .iterate = true });
+    b.dependOnDirectoryContents(b.path(dir_path));
+    var dir = try b.root.openDir(io, dir_path, .{ .iterate = true });
     defer dir.close(io);
 
     var iterator = dir.iterate();
@@ -1119,9 +1120,10 @@ fn fileHasMain(
     io: std.Io,
     path: []const u8,
 ) !bool {
+    b.dependOnFileContents(b.path(path));
     const contents = try std.Io.Dir.cwd().readFileAlloc(
         io,
-        b.pathFromRoot(path),
+        try b.root.joinString(b.allocator, path),
         b.allocator,
         .limited(16 * 1024 * 1024),
     );
@@ -1182,7 +1184,7 @@ fn lessThanString(_: void, lhs: []const u8, rhs: []const u8) bool {
 fn mfemConfigHeader(
     b: *std.Build,
     target: std.Build.ResolvedTarget,
-    optimize: std.builtin.OptimizeMode,
+    optimize: std.builtin.Optimize,
     shared: bool,
     precision: Precision,
     thread_safe: bool,
@@ -1225,7 +1227,7 @@ fn mfemConfigHeader(
                 .double => "#define MFEM_USE_DOUBLE",
                 .single => "#define MFEM_USE_SINGLE",
             },
-            if (optimize == .Debug) "#define MFEM_DEBUG" else "",
+            if (optimize == .debug) "#define MFEM_DEBUG" else "",
             if (thread_safe) "#define MFEM_THREAD_SAFE" else "",
             if (use_memalloc) "#define MFEM_USE_MEMALLOC" else "",
             if (use_simd) "#define MFEM_USE_SIMD" else "",

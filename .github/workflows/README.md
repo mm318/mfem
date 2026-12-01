@@ -13,12 +13,11 @@ The current CI workflows are:
 
 ## `test.yml`
 
-Runs the Zig 0.16.0 build on a small matrix of serial library configurations.
+Runs the Zig 0.17.1 build on a small matrix of serial library configurations.
 
-- Debug static build
-- ReleaseSafe static build
-- ReleaseSafe shared build
-- ReleaseSafe single-precision build
+- `debug` static build
+- `safe` static build
+- `safe` shared build
 
 ## `repo-check.yml`
 

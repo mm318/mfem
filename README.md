@@ -18,7 +18,7 @@ process.
 
 * For build instructions, see the file [INSTALL](INSTALL).
 
-* A Zig 0.16.0 build script is available for the current MFEM library build:
+* A Zig 0.17.1 build script is available for the current MFEM library build:
   run `zig build`.
 
 * Copyright and licensing information can be found in files [LICENSE](LICENSE) and [NOTICE](NOTICE).

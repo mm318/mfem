@@ -24,7 +24,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ZIG_VERSION: 0.16.0
+  ZIG_VERSION: 0.17.1
   SLANG_VERSION: 2025.23.1
 
 jobs:
@@ -35,19 +35,19 @@ jobs:
       matrix:
         include:
           - name: debug-static
-            optimize: Debug
+            optimize: debug
             extra_args: ""
             build_targets: true
           - name: release-static
-            optimize: ReleaseSafe
+            optimize: safe
             extra_args: ""
             build_targets: true
           - name: release-shared
-            optimize: ReleaseSafe
+            optimize: safe
             extra_args: "-Dshared=true"
             build_targets: false
           # - name: release-single-precision
-          #   optimize: ReleaseSafe
+          #   optimize: safe
           #   extra_args: "-Dprecision=single"
           #   build_targets: false
 

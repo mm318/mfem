@@ -11,8 +11,13 @@ This file describes the current Zig-based build for MFEM.
 
 Requirements
 ============
-- Zig 0.16.0
+- Zig 0.17.1
+- Slang's slangc shader compiler on PATH and Vulkan development headers
+  (required by the ARKODE/Kompute dependency chain).
 - A working C++17 toolchain for your platform
+
+ARKODE and Kompute are fetched from the source archives pinned by commit and
+package hash in the package manifests.
 
 Quick start
 ===========
@@ -20,8 +25,8 @@ Default serial library build:
    zig build
 
 Select the optimization mode explicitly:
-   zig build -Doptimize=Debug
-   zig build -Doptimize=ReleaseSafe
+   zig build -Doptimize=debug
+   zig build -Doptimize=safe
 
 Useful build options
 ====================
