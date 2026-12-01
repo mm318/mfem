@@ -1,6 +1,7 @@
 .{
     .name = .mfem,
-    .version = "4.9.0",
+    // Upstream v4.9 plus 774 commits; see README.md for source provenance.
+    .version = "4.9.0+64ef39bbe61e",
     .minimum_zig_version = "0.17.1",
 
     .dependencies = .{

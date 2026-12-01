@@ -1206,9 +1206,12 @@ fn mfemConfigHeader(
         \\#define MFEM_VERSION_MAJOR ((MFEM_VERSION) / 10000)
         \\#define MFEM_VERSION_MINOR (((MFEM_VERSION) / 100) % 100)
         \\#define MFEM_VERSION_PATCH ((MFEM_VERSION) % 100)
+        \\#define MFEM_VERSION_TYPE ((MFEM_VERSION) % 2)
+        \\#define MFEM_VERSION_TYPE_RELEASE 0
+        \\#define MFEM_VERSION_TYPE_DEVELOPMENT 1
         \\#define MFEM_SOURCE_DIR "."
         \\#define MFEM_INSTALL_DIR "zig-out"
-        \\#define MFEM_GIT_STRING "(unknown)"
+        \\#define MFEM_GIT_STRING "v4.9-774-g64ef39bbe61e"
         \\{s}
         \\{s}
         \\{s}

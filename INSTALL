@@ -9,6 +9,13 @@
 
 This file describes the current Zig-based build for MFEM.
 
+Source version
+==============
+Zig package: 4.9.0+64ef39bbe61e, based on upstream v4.9 plus 774 commits
+(April 12, 2026). MFEM's native numeric version remains the upstream development
+marker 4.9.1. See README.md, "Upstream provenance", for the exact baseline and
+downstream changes.
+
 Requirements
 ============
 - Zig 0.17.1

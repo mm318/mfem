@@ -8,6 +8,14 @@
                                https://mfem.org
 
 
+Local Zig package: 4.9.0+64ef39bbe61e
+-----------------------------------
+The upstream history below is retained from commit 64ef39bbe61e (April 12,
+2026), 774 commits after v4.9. Its development headings are not claims that
+this fork includes a later release. See README.md for source provenance and
+the downstream Zig/C API changes.
+
+
 Version 4.10 (development)
 ==========================
 
