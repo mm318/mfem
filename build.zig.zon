@@ -21,6 +21,7 @@
         "NOTICE",
         "CHANGELOG",
         "CONTRIBUTING.md",
+        "AGENTS.md",
     },
 
     .fingerprint = 0x8fdbc5578405d780,

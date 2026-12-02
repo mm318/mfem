@@ -81,7 +81,8 @@ upstream commit to identify its source baseline precisely.
 
 Downstream changes replace the Make/CMake build with Zig 0.17.1, move the
 public C++ source and headers under `core/` and C++ examples under
-`examples/cpp/`, and resolve installed runtime data paths.
+`examples/cpp/`, and resolve installed runtime data paths. Agent notes are
+available in `AGENTS.md`.
 The upstream release history is retained in [CHANGELOG](CHANGELOG).
 
 ## Zig build
