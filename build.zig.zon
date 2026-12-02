@@ -4,7 +4,12 @@
     .version = "4.10.0+cec2c875c07a",
     .minimum_zig_version = "0.17.1",
 
-    .dependencies = .{},
+    .dependencies = .{
+        .arkode_zig = .{
+            .url = "https://github.com/mm318/arkode-zig/archive/e7a36270920ec98d87f31e71db5a084e27e7f29b.tar.gz",
+            .hash = "arkode_zig-6.9.0-XTfRtHjFsADO-6lomRdHPE1DhGFLbEXj3KiJEQsiY9xV",
+        },
+    },
 
     .paths = .{
         "build.zig",

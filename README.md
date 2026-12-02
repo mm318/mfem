@@ -85,12 +85,18 @@ public C++ source and headers under `core/` and C++ examples under
 available in `AGENTS.md`.
 The upstream release history is retained in [CHANGELOG](CHANGELOG).
 
-## Zig build
+## Zig build and ARKODE
 
 See [INSTALL](INSTALL) for requirements, build options, and supported targets.
 The default configuration builds the serial, double-precision MFEM library.
 `zig build examples` and `zig build miniapps` build
 supported executables; `zig build test` builds and runs the supported tests.
+
+ARKODE **6.9.0** (shared SUNDIALS **7.9.0**) is pinned to the published
+[`e7a36270920ec98d87f31e71db5a084e27e7f29b`](https://github.com/mm318/arkode-zig/commit/e7a36270920ec98d87f31e71db5a084e27e7f29b)
+commit and package hash in `build.zig.zon`. Its Kompute dependency is also
+pinned remotely. MFEM enables the ARKODE subset of its SUNDIALS integration;
+CVODE and KINSOL are outside this build's dependency set.
 
 ## License
 

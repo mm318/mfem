@@ -19,6 +19,13 @@ v4.10-805-gcec2c875c07a. See README.md, "Upstream provenance".
 Requirements
 ============
 - Zig 0.17.1, including its C/C++ toolchain
+- Slang's slangc shader compiler on PATH and Vulkan development headers/loader
+  for the pinned ARKODE/Kompute dependency chain
+
+ARKODE 6.9.0 (shared SUNDIALS 7.9.0) is fetched from published commit
+ e7a36270920ec98d87f31e71db5a084e27e7f29b.
+The package manifests pin source archives by commit and Zig package hash.
+
 Quick start
 ===========
 Build the default serial library:
@@ -52,10 +59,11 @@ MFEM_CONFIG_FILE. Both core/ and config/ are include roots.
 
 Current scope
 =============
-The Zig build supports serial MFEM and the selected C++ examples, miniapps,
-and tests listed in build.zig.
-MPI/hypre/METIS builds, MFEM GPU backends, SUNDIALS integration, and other
-optional external packages are not enabled.
+The Zig build supports serial MFEM, its ARKODE integration, and the selected
+C++ examples, miniapps, and tests listed in build.zig.
+MPI/hypre/METIS builds, MFEM GPU backends, CVODE/KINSOL integration, and other
+optional external packages are not enabled. ARKODE's Vulkan extension is a
+separate backend and does not enable MFEM's GPU backends.
 
 Documentation
 =============

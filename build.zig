@@ -399,9 +399,9 @@ const example_main_sources: []const []const u8 = &.{
     // "examples/cpp/pumi/ex2.cpp", // PUMI
     // "examples/cpp/pumi/ex1p.cpp", // PUMI + MPI
     // "examples/cpp/pumi/ex6p.cpp", // PUMI + MPI
-    // "examples/cpp/sundials/ex9.cpp", // ARKODE // SUNDIALS
-    // "examples/cpp/sundials/ex10.cpp", // ARKODE // SUNDIALS
-    // "examples/cpp/sundials/ex16.cpp", // ARKODE // SUNDIALS
+    "examples/cpp/sundials/ex9.cpp", // SUNDIALS
+    "examples/cpp/sundials/ex10.cpp", // SUNDIALS
+    "examples/cpp/sundials/ex16.cpp", // SUNDIALS
     // "examples/cpp/sundials/ex9p.cpp", // SUNDIALS + MPI
     // "examples/cpp/sundials/ex10p.cpp", // SUNDIALS + MPI
     // "examples/cpp/sundials/ex16p.cpp", // SUNDIALS + MPI
@@ -553,6 +553,10 @@ pub fn build(b: *std.Build) void {
     const thread_safe = b.option(bool, "thread-safe", "Enable MFEM thread safety") orelse false;
     const use_memalloc = b.option(bool, "memalloc", "Enable MFEM internal MEMALLOC") orelse true;
     const use_simd = b.option(bool, "simd", "Enable MFEM SIMD code paths") orelse false;
+    const arkode_dep = b.dependency("arkode_zig", .{
+        .target = target,
+        .optimize = optimize,
+    });
 
     // Generate MFEM's config header from the selected Zig build options.
     const write_files = b.addWriteFiles();
@@ -617,7 +621,7 @@ pub fn build(b: *std.Build) void {
         }),
     });
 
-    configureMfemModule(mfem.root_module, b, generated_config_dir);
+    configureMfemModule(mfem.root_module, b, generated_config_dir, arkode_dep);
 
     if (shared and target.result.os.tag == .windows) {
         mfem.root_module.addCMacro("mfem_EXPORTS", "1");
@@ -625,6 +629,7 @@ pub fn build(b: *std.Build) void {
 
     addSourceGroup(mfem.root_module, b, general_sources, cxx_flags);
     addSourceGroup(mfem.root_module, b, linalg_sources, cxx_flags);
+    mfem.root_module.linkLibrary(arkode_dep.artifact("arkode"));
     addSourceGroup(mfem.root_module, b, mesh_sources, cxx_flags);
     addSourceGroup(mfem.root_module, b, fem_sources, cxx_flags);
     addSourceGroup(mfem.root_module, b, runtime_c_sources, c_flags);
@@ -646,6 +651,7 @@ pub fn build(b: *std.Build) void {
             target,
             optimize,
             generated_config_dir,
+            arkode_dep,
             mfem,
             artifact_name,
             &.{main_source},
@@ -675,6 +681,7 @@ pub fn build(b: *std.Build) void {
             target,
             optimize,
             generated_config_dir,
+            arkode_dep,
             mfem,
             artifact_name,
             sources.items,
@@ -746,6 +753,7 @@ pub fn build(b: *std.Build) void {
             target,
             optimize,
             generated_config_dir,
+            arkode_dep,
             mfem,
             spec.artifact_name,
             sources.items,
@@ -771,12 +779,15 @@ fn configureMfemModule(
     module: *std.Build.Module,
     b: *std.Build,
     generated_config_dir: std.Build.LazyPath,
+    arkode_dep: *std.Build.Dependency,
 ) void {
     module.addIncludePath(generated_config_dir);
     module.addIncludePath(b.path("config"));
     module.addIncludePath(b.path("core"));
     module.addIncludePath(b.path("."));
     module.addCMacro("MFEM_CONFIG_FILE", "\"config/_config.hpp\"");
+    module.addIncludePath(arkode_dep.artifact("arkode").getEmittedIncludeTree());
+    module.addCMacro("SUNDIALS_STATIC_DEFINE", "1");
 }
 
 // Create a C++ executable that links against MFEM and installs runtime path
@@ -786,6 +797,7 @@ fn addCppExecutable(
     target: std.Build.ResolvedTarget,
     optimize: std.builtin.Optimize,
     generated_config_dir: std.Build.LazyPath,
+    arkode_dep: *std.Build.Dependency,
     mfem: *std.Build.Step.Compile,
     artifact_name: []const u8,
     sources: []const []const u8,
@@ -801,7 +813,7 @@ fn addCppExecutable(
         }),
     });
 
-    configureMfemModule(exe.root_module, b, generated_config_dir);
+    configureMfemModule(exe.root_module, b, generated_config_dir, arkode_dep);
     for (extra_include_paths) |path| {
         exe.root_module.addIncludePath(b.path(path));
     }
@@ -1102,7 +1114,7 @@ fn mfemConfigHeader(
             if (thread_safe) "#define MFEM_THREAD_SAFE" else "",
             if (use_memalloc) "#define MFEM_USE_MEMALLOC" else "",
             if (use_simd) "#define MFEM_USE_SIMD" else "",
-            "",
+            "#define MFEM_USE_SUNDIALS\n#define MFEM_USE_SUNDIALS_ARKODE",
             timer_type,
         },
     );
