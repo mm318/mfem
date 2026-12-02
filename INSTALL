@@ -38,11 +38,12 @@ Select an optimization mode:
 Build and test targets
 ======================
    zig build examples       # supported serial C++ examples
+   zig build c_examples     # supported serial C examples and C API library
    zig build miniapps       # supported serial miniapps
    zig build test           # build and run the supported tests
 
 Executables are installed under zig-out/bin/examples/cpp,
-zig-out/bin/miniapps and zig-out/bin/tests.
+zig-out/bin/examples/c, zig-out/bin/miniapps, and zig-out/bin/tests.
 The library is installed under zig-out/lib. Runtime data is installed under
 zig-out/share; example and test executables resolve it from their install path.
 

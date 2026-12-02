@@ -408,6 +408,46 @@ const example_main_sources: []const []const u8 = &.{
     // "examples/cpp/superlu/ex1p.cpp", // SuperLU_DIST + MPI
 };
 
+const c_example_main_sources: []const []const u8 = &.{
+    "examples/c/ex0.c",
+    "examples/c/ex1.c",
+    "examples/c/ex2.c",
+    "examples/c/ex3.c",
+    "examples/c/ex4.c",
+    "examples/c/ex5.c",
+    "examples/c/ex6.c",
+    "examples/c/ex7.c",
+    "examples/c/ex8.c",
+    "examples/c/ex9.c",
+    "examples/c/ex10.c",
+    "examples/c/ex14.c",
+    "examples/c/ex15.c",
+    "examples/c/ex16.c",
+    "examples/c/ex17.c",
+    "examples/c/ex18.c",
+    "examples/c/ex19.c",
+    "examples/c/ex20.c",
+    "examples/c/ex21.c",
+    "examples/c/ex22.c",
+    "examples/c/ex23.c",
+    "examples/c/ex24.c",
+    "examples/c/ex25.c",
+    "examples/c/ex26.c",
+    "examples/c/ex27.c",
+    "examples/c/ex28.c",
+    "examples/c/ex29.c",
+    "examples/c/ex30.c",
+    "examples/c/ex31.c",
+    "examples/c/ex33.c",
+    "examples/c/ex34.c",
+    "examples/c/ex36.c",
+    "examples/c/ex37.c",
+    "examples/c/ex38.c",
+    "examples/c/ex39.c",
+    "examples/c/ex40.c",
+    "examples/c/ex41.c",
+};
+
 const miniapp_main_sources: []const []const u8 = &.{
     // "miniapps/adjoint/adjoint_advection_diffusion.cpp", // SUNDIALS
     // "miniapps/adjoint/cvsRoberts_ASAi_dns.cpp", // SUNDIALS
@@ -573,6 +613,7 @@ pub fn build(b: *std.Build) void {
     ));
     const generated_config_dir = write_files.getDirectory();
     const c_api_sources = collectCppSourcesUnder(b, io, "c_api") catch @panic("OOM");
+    const c_adapter_sources = collectCppSourcesUnder(b, io, "examples/c/adapters") catch @panic("OOM");
 
     // Install the repository data files and test fixtures used by the
     // installed examples, miniapps, and tests.
@@ -653,8 +694,10 @@ pub fn build(b: *std.Build) void {
     });
     configureMfemModule(mfem_c_api.root_module, b, generated_config_dir, arkode_dep);
     mfem_c_api.root_module.addIncludePath(b.path("c_api"));
+    mfem_c_api.root_module.addIncludePath(b.path("examples/c"));
     mfem_c_api.root_module.linkLibrary(mfem);
     addSourceGroup(mfem_c_api.root_module, b, c_api_sources, cxx_flags);
+    addSourceGroup(mfem_c_api.root_module, b, c_adapter_sources, cxx_flags);
 
     // Export the public C wrapper surface as a translated Zig module so
     // downstream packages can `@import("cmfem")` instead of relying on the
@@ -689,6 +732,29 @@ pub fn build(b: *std.Build) void {
         );
         const installed = installExecutableStem(b, exe, install_name);
         examples_step.dependOn(&installed.step.step);
+    }
+
+    // Build and install the serial C examples that exercise the CMFEM wrapper.
+    const c_examples_step = b.step("c_examples", "Build the C example executables into zig-out/bin/examples/c");
+    c_examples_step.dependOn(&install_mfem.step);
+    c_examples_step.dependOn(&install_repo_data.step);
+    for (c_example_main_sources) |main_source| {
+        const install_name = exampleInstallName(b, main_source, "");
+        const artifact_name = sanitizeArtifactName(b, "c_example", main_source) catch @panic("OOM");
+        const exe = addCExecutable(
+            b,
+            target,
+            optimize,
+            generated_config_dir,
+            arkode_dep,
+            mfem,
+            mfem_c_api,
+            artifact_name,
+            &.{main_source},
+            &.{ "examples/c", "c_api" },
+        );
+        const installed = installExecutableStem(b, exe, install_name);
+        c_examples_step.dependOn(&installed.step.step);
     }
 
     // Collect shared support sources that miniapps reuse across executables.
@@ -849,6 +915,40 @@ fn addCppExecutable(
     }
     exe.root_module.linkLibrary(mfem);
     addSourceGroup(exe.root_module, b, sources, executable_cxx_flags);
+
+    return exe;
+}
+
+// Create a C executable that links against both MFEM and the CMFEM wrapper.
+fn addCExecutable(
+    b: *std.Build,
+    target: std.Build.ResolvedTarget,
+    optimize: std.builtin.Optimize,
+    generated_config_dir: std.Build.LazyPath,
+    arkode_dep: *std.Build.Dependency,
+    mfem: *std.Build.Step.Compile,
+    mfem_c_api: *std.Build.Step.Compile,
+    artifact_name: []const u8,
+    sources: []const []const u8,
+    extra_include_paths: []const []const u8,
+) *std.Build.Step.Compile {
+    const exe = b.addExecutable(.{
+        .name = artifact_name,
+        .root_module = b.createModule(.{
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            .link_libcpp = true,
+        }),
+    });
+
+    configureMfemModule(exe.root_module, b, generated_config_dir, arkode_dep);
+    for (extra_include_paths) |path| {
+        exe.root_module.addIncludePath(b.path(path));
+    }
+    exe.root_module.linkLibrary(mfem);
+    exe.root_module.linkLibrary(mfem_c_api);
+    addSourceGroup(exe.root_module, b, sources, c_flags);
 
     return exe;
 }
