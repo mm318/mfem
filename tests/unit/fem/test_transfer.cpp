@@ -255,7 +255,7 @@ TEST_CASE("Transfer Fallback", "[Transfer]")
    Mesh mesh;
    if (tcase == PTransferCase::H1Mixed)
    {
-      mesh = Mesh::LoadFromFile("../../data/square-mixed.mesh");
+      mesh = Mesh::LoadFromFile(mfem::test::TestsDataPath("square-mixed.mesh"));
    }
    else if (dim == 1)
    {
@@ -640,8 +640,8 @@ TEST_CASE("Variable Order True Transfer", "[Transfer][VariableOrder]")
 TEST_CASE("Restriction Transpose Operator")
 {
    int order = GENERATE(1, 2);
-   auto mesh_fname = GENERATE("../../data/amr-quad.mesh",
-                              "../../data/fichera-amr.mesh");
+   auto mesh_fname = GENERATE(mfem::test::TestsDataPath("amr-quad.mesh"),
+                              mfem::test::TestsDataPath("fichera-amr.mesh"));
 
    Mesh mesh = Mesh::LoadFromFile(mesh_fname);
    H1_FECollection fec(order, mesh.Dimension());
@@ -876,7 +876,7 @@ TEST_CASE("Uniform pyramid refinement transfer", "[Transfer][Pyramid]")
    const int pyr_type = GENERATE(0, 1);
    CAPTURE(pyr_type);
 
-   Mesh coarse_mesh("../../data/ref-pyramid.mesh");
+   Mesh coarse_mesh(mfem::test::TestsDataPath("ref-pyramid.mesh"));
    Mesh fine_mesh(coarse_mesh);
    H1_FECollection fec(2, dimension, BasisType::GaussLobatto, pyr_type);
    FiniteElementSpace fes(&fine_mesh, &fec);
@@ -975,7 +975,7 @@ TEST_CASE("Uniform refinement transfer with mixed pyramid parents",
    const int pyr_type = GENERATE(0, 1);
    CAPTURE(pyr_type);
 
-   Mesh coarse_mesh("../../data/l-mixed.mesh");
+   Mesh coarse_mesh(mfem::test::TestsDataPath("l-mixed.mesh"));
    Mesh fine_mesh(coarse_mesh);
    // Coarse elements have valid orientations.
    REQUIRE(coarse_mesh.CheckElementOrientation(false) == 0);
@@ -1111,7 +1111,7 @@ TEST_CASE("L2 projection on mixed pyramid parents", "[Transfer][Pyramid]")
    const bool continuous = GENERATE(false, true);
    CAPTURE(pyr_type, continuous);
 
-   Mesh coarse_mesh("../../data/l-mixed.mesh");
+   Mesh coarse_mesh(mfem::test::TestsDataPath("l-mixed.mesh"));
    Mesh fine_mesh(coarse_mesh);
    fine_mesh.UniformRefinement();
 
@@ -1212,7 +1212,7 @@ TEST_CASE("L2 projection transfer with mixed pyramid children",
                                     FiniteElement::VALUE, pyr_type));
    }
 
-   Mesh coarse_mesh("../../data/ref-pyramid.mesh");
+   Mesh coarse_mesh(mfem::test::TestsDataPath("ref-pyramid.mesh"));
    Mesh fine_mesh(coarse_mesh);
    fine_mesh.UniformRefinement();
    FiniteElementSpace coarse_fes(&coarse_mesh, fec.get());

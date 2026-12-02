@@ -11,7 +11,7 @@
 
 #include "unit_tests.hpp"
 #include "mfem.hpp"
-#include "../../config/config.hpp"
+#include "config.hpp"
 
 namespace mfem
 {

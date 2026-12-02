@@ -97,35 +97,35 @@ TEST_CASE("PA Simplices", "[PartialAssembly][Simplices][GPU]")
 
    SECTION("2D")
    {
-      auto meshs = { "../../data/beam-tri.mesh",
-                     "../../data/inline-tri.mesh",
-                     "../../data/ref-triangle.mesh",
-                     "../../data/rt-2d-p4-tri.mesh",
-                     "../../data/square-disc-p2.mesh",
-                     "../../data/square-disc-p3.mesh",
-                     "../../data/periodic-annulus-sector.msh"
+      auto meshs = { mfem::test::TestsDataPath("beam-tri.mesh"),
+                     mfem::test::TestsDataPath("inline-tri.mesh"),
+                     mfem::test::TestsDataPath("ref-triangle.mesh"),
+                     mfem::test::TestsDataPath("rt-2d-p4-tri.mesh"),
+                     mfem::test::TestsDataPath("square-disc-p2.mesh"),
+                     mfem::test::TestsDataPath("square-disc-p3.mesh"),
+                     mfem::test::TestsDataPath("periodic-annulus-sector.msh")
                    };
-      auto extra = { "../../data/star-q2.mesh",
-                     "../../data/star-q3.mesh",
-                     "../../data/inline-quad.mesh",
-                     "../../data/klein-donut.mesh",
-                     "../../data/fichera-quad.mesh",
-                     "../../data/periodic-square.mesh"
+      auto extra = { mfem::test::TestsDataPath("star-q2.mesh"),
+                     mfem::test::TestsDataPath("star-q3.mesh"),
+                     mfem::test::TestsDataPath("inline-quad.mesh"),
+                     mfem::test::TestsDataPath("klein-donut.mesh"),
+                     mfem::test::TestsDataPath("fichera-quad.mesh"),
+                     mfem::test::TestsDataPath("periodic-square.mesh")
                    };
       test_pa_simplices(GenMesh(meshs, extra), p);
    }
 
    SECTION("3D")
    {
-      auto meshs = { "../../data/beam-tet.mesh",
-                     "../../data/inline-tet.mesh",
-                     "../../data/ref-tetrahedron.mesh"
+      auto meshs = { mfem::test::TestsDataPath("beam-tet.mesh"),
+                     mfem::test::TestsDataPath("inline-tet.mesh"),
+                     mfem::test::TestsDataPath("ref-tetrahedron.mesh")
                    };
-      auto extra = { "../../data/escher.mesh",
-                     "../../data/escher-p2.mesh",
-                     "../../data/inline-hex.mesh",
-                     "../../data/fichera-q2.mesh",
-                     "../../data/periodic-cube.mesh"
+      auto extra = { mfem::test::TestsDataPath("escher.mesh"),
+                     mfem::test::TestsDataPath("escher-p2.mesh"),
+                     mfem::test::TestsDataPath("inline-hex.mesh"),
+                     mfem::test::TestsDataPath("fichera-q2.mesh"),
+                     mfem::test::TestsDataPath("periodic-cube.mesh")
                    };
       test_pa_simplices(GenMesh(meshs, extra), p);
    }

@@ -12,7 +12,7 @@
 #include "../unit_tests.hpp"
 #include "mfem.hpp"
 #ifndef MFEM_USE_MPI
-#include "../../../fem/dfem/tuple.hpp"
+#include "fem/dfem/tuple.hpp"
 #endif
 
 using namespace mfem;

@@ -16,7 +16,10 @@ We welcome contributions and feedback from the community. Please see the file
 [CONTRIBUTING.md](CONTRIBUTING.md) for additional details about our development
 process.
 
-* For building instructions, see the file [INSTALL](INSTALL), or type "make help".
+* For build instructions, see the file [INSTALL](INSTALL).
+
+* A Zig 0.17.1 build script is available for the current MFEM library build:
+  run `zig build`.
 
 * Copyright and licensing information can be found in files [LICENSE](LICENSE) and [NOTICE](NOTICE).
 
@@ -61,9 +64,32 @@ solvers from the hypre library. Comprehensive support for other external
 packages, e.g. PETSc, SUNDIALS and libCEED is also included, giving access to
 additional linear and nonlinear solvers, preconditioners, time integrators, etc.
 
-For examples of using MFEM, see the [examples/](examples) and [miniapps/](miniapps)
+For examples of using MFEM, see the [examples/cpp/](examples/cpp) and [miniapps/](miniapps)
 directories, as well as the OpenGL visualization tool GLVis which is available
 at https://glvis.org.
+
+## Upstream provenance
+
+This Zig package is **4.10.0+cec2c875c07a**. It is based on upstream MFEM
+[v4.10](https://github.com/mfem/mfem/releases/tag/v4.10), released September 1,
+2026, plus **805 commits**, through
+[`cec2c875c07ae296f5e270cce81aa3eeb7401cea`](https://github.com/mfem/mfem/commit/cec2c875c07ae296f5e270cce81aa3eeb7401cea)
+(December 1, 2026). This is a development snapshot after the release.
+MFEM's native version remains **4.10.1 (development)**, with Git description
+`v4.10-805-gcec2c875c07a`; the Zig package uses the last release plus the
+upstream commit to identify its source baseline precisely.
+
+Downstream changes replace the Make/CMake build with Zig 0.17.1, move the
+public C++ source and headers under `core/` and C++ examples under
+`examples/cpp/`, and resolve installed runtime data paths.
+The upstream release history is retained in [CHANGELOG](CHANGELOG).
+
+## Zig build
+
+See [INSTALL](INSTALL) for requirements, build options, and supported targets.
+The default configuration builds the serial, double-precision MFEM library.
+`zig build examples` and `zig build miniapps` build
+supported executables; `zig build test` builds and runs the supported tests.
 
 ## License
 

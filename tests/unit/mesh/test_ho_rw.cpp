@@ -17,17 +17,17 @@ namespace mfem
 
 TEST_CASE("MFEM High-Order Read/Write", "[Mesh]")
 {
-   std::string mesh_fname = GENERATE("../../data/ref-segment.mesh",
-                                     "../../data/ref-triangle.mesh",
-                                     "../../data/ref-square.mesh",
-                                     "../../data/ref-tetrahedron.mesh",
-                                     "../../data/ref-cube.mesh",
-                                     "../../data/ref-prism.mesh",
-                                     "../../data/ref-pyramid.mesh",
-                                     "../../data/ref-pyramid.mesh-pyr0",
-                                     "../../data/tinyzoo-2d.mesh",
-                                     "../../data/tinyzoo-3d.mesh",
-                                     "../../data/tinyzoo-3d.mesh-pyr0"
+   std::string mesh_fname = GENERATE(mfem::test::TestsDataPath("ref-segment.mesh"),
+                                     mfem::test::TestsDataPath("ref-triangle.mesh"),
+                                     mfem::test::TestsDataPath("ref-square.mesh"),
+                                     mfem::test::TestsDataPath("ref-tetrahedron.mesh"),
+                                     mfem::test::TestsDataPath("ref-cube.mesh"),
+                                     mfem::test::TestsDataPath("ref-prism.mesh"),
+                                     mfem::test::TestsDataPath("ref-pyramid.mesh"),
+                                     mfem::test::TestsDataPath("ref-pyramid.mesh-pyr0"),
+                                     mfem::test::TestsDataPath("tinyzoo-2d.mesh"),
+                                     mfem::test::TestsDataPath("tinyzoo-3d.mesh"),
+                                     mfem::test::TestsDataPath("tinyzoo-3d.mesh-pyr0")
                                     );
 
    auto order = GENERATE(1, 2, 3, 4);
@@ -46,8 +46,8 @@ TEST_CASE("MFEM High-Order Read/Write", "[Mesh]")
    CAPTURE(discont);
    CAPTURE(pyrtype);
 
-   int ne = mesh_fname == "../../data/tinyzoo-2d.mesh" ? 2 :
-            (mesh_fname == "../../data/tinyzoo-3d.mesh" ? 4 : 1);
+   int ne = mesh_fname == mfem::test::TestsDataPath("tinyzoo-2d.mesh") ? 2 :
+            (mesh_fname == mfem::test::TestsDataPath("tinyzoo-3d.mesh") ? 4 : 1);
 
    Mesh mesh(mesh_fname, 1, 1);
    REQUIRE(mesh.GetNE() == ne);

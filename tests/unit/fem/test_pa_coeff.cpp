@@ -847,7 +847,8 @@ TEST_CASE("3D Bilinear VectorFE Integrators PartialAssembly",
    MatrixFunctionCoefficient M3_coeff(dimension, asymmetricMatrixCoeffFunction);
 
    auto mesh_fname =
-      GENERATE("../../data/fichera-amr.mesh", "../../data/fichera-q2.mesh");
+      GENERATE(mfem::test::TestsDataPath("fichera-amr.mesh"),
+               mfem::test::TestsDataPath("fichera-q2.mesh"));
    CAPTURE(mesh_fname);
    Mesh mesh(mesh_fname);
    REQUIRE(mesh.Dimension() == dimension);
@@ -1156,7 +1157,8 @@ TEST_CASE("3D Bilinear Weak Curl Integrators Partial Assembly",
    VectorFunctionCoefficient F3_coeff(dim, vectorCoeffFunction);
 
    auto mesh_fname =
-      GENERATE("../../data/fichera-amr.mesh", "../../data/ball-nurbs.mesh");
+      GENERATE(mfem::test::TestsDataPath("fichera-amr.mesh"),
+               mfem::test::TestsDataPath("ball-nurbs.mesh"));
    CAPTURE(mesh_fname);
    Mesh mesh(mesh_fname);
    REQUIRE(mesh.Dimension() == dim);

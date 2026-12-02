@@ -228,7 +228,7 @@ TEST_CASE("BoundaryEdgeDOFsNestedCubes",
       {12, Vector({-1, 0, 0}), "-x"}
    };
 
-   const char* mesh_file = "../../data/nested_cubes.msh";
+   const char* mesh_file = mfem::test::TestsDataPath("nested_cubes.msh");
    Mesh mesh(mesh_file, 1, 1);
    mesh.UniformRefinement();
    ParMesh pmesh(MPI_COMM_WORLD, mesh);
@@ -327,7 +327,7 @@ TEST_CASE("BoundaryEdgeDOFs2DSquareInSquare",
    std::vector<int> inner_attrs_to_test = {5, 6, 7, 8};
 
    // Load 2D square-in-square mesh from file
-   const char* mesh_file = "../../data/square_in_square.msh";
+   const char* mesh_file = mfem::test::TestsDataPath("square_in_square.msh");
    Mesh serial_mesh(mesh_file, 1, 1);
    serial_mesh.UniformRefinement();
 

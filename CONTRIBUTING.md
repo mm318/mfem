@@ -130,24 +130,29 @@ The MFEM source code has the following structure:
   │   ├── petsc
   │   ├── pumi
   │   ├── sundials
-  │   └── superlu
-  ├── fem
-  │   ├── ceed
-  │   ├── dfem
-  │   ├── eltrans
-  │   ├── fe
-  │   ├── gslib
-  │   ├── integ
-  │   ├── lor
-  │   ├── moonolith
-  │   ├── qinterp
-  │   └── tmop
-  ├── general
-  ├── linalg
-  │   ├── batched
-  │   └── simd
-  ├── mesh
-  │   └── submesh
+  |   └── superlu
+  ├── core
+  │   ├── fem
+  │   │   ├── ceed
+  │   │   ├── dfem
+  │   │   ├── eltrans
+  │   │   ├── fe
+  │   │   ├── gslib
+  │   │   ├── integ
+  │   │   ├── lor
+  │   │   ├── moonolith
+  │   │   ├── qinterp
+  │   │   └── tmop
+  │   │       ├── assemble
+  │   │       ├── metrics
+  │   │       ├── mult
+  │   │       └── tools
+  │   ├── general
+  │   ├── linalg
+  │   │   ├── batched
+  │   │   └── simd
+  │   └── mesh
+  │       └── submesh
   ├── miniapps
   │   ├── adjoint
   │   ├── autodiff
@@ -177,7 +182,6 @@ The MFEM source code has the following structure:
   └── tests
       ├── benchmarks
       ├── convergence
-      ├── gitlab
       ├── mem_manager
       ├── par-mesh-format
       ├── scripts
@@ -186,9 +190,9 @@ The MFEM source code has the following structure:
 
 #### Main directories and classes
 
-The main directories are `fem/`, `mesh/` and `linalg/` containing the C++
-classes implementing the finite element, mesh and linear algebra concepts
-respectively.
+The main implementation directories are `core/fem/`, `core/mesh/`,
+`core/linalg/` and `core/general/`, containing the finite element, mesh,
+linear algebra and utility code respectively.
 
 - The main mesh classes are:
   + [`Mesh`](https://docs.mfem.org/html/classmfem_1_1Mesh.html)
@@ -239,7 +243,7 @@ device/host memory manager.
   + the [`cuda.hpp`](https://docs.mfem.org/html/cuda_8hpp.html), [`hip.hpp`](https://docs.mfem.org/html/hip_8hpp.html) and [`occa.hpp`](https://docs.mfem.org/html/occa_8hpp.html) files
 
 #### Utilities, building and documentation
-- The `general/` directory contains C++ classes that serve as utilities for
+- The `core/general/` directory contains C++ classes that serve as utilities for
   communication, error handling, arrays, (Boolean) tables, timing, etc.
 - The `config/` directory contains build-related files, both for the plain
   Makefile and the CMake build options.
@@ -293,8 +297,6 @@ Before you can start, you need a GitHub account, here are a few suggestions:
   repository.
 - The website and corresponding documentation are in the
   [web](https://github.com/mfem/web) repository.
-- The [PyMFEM](https://github.com/mfem/PyMFEM) repository contains a Python
-  wrapper for MFEM.
 - The [data](https://github.com/mfem/data) repository contains additional
   (large) datafiles for MFEM.
 
@@ -596,8 +598,7 @@ Before a PR can be merged, it should satisfy the following:
    - [ ] Does `make` or `cmake` have a new target?
    - [ ] Did the requirements or the installation process change? *(rare)*
 - [ ] Update continuous integration server configurations if necessary (e.g. with new version requirements for each of MFEM's dependencies)
-   - [ ] `.github`
-   - [ ] `.appveyor.yml`
+    - [ ] `.github`
 - [ ] Update `.gitignore`:
    - [ ] Check if `make distclean; git status` shows any files that were generated from the source by the project (not an IDE) but we don't want to track in the repository.
    - [ ] Add new patterns (just for the new files above) and re-run the above test.
@@ -721,7 +722,6 @@ MFEM uses a `master`/`next`-branch workflow as described below:
 - [ ] Check that version requirements for each of MFEM's dependencies are documented in `INSTALL` and up-to-date
 - [ ] Check that continuous integration server configurations reflect the dependency version requirements of the new release
     - [ ] `.github`
-    - [ ] `.appveyor.yml`
 - [ ] Update the `CHANGELOG` to organize all release contributions
 - [ ] Review the whole source code once over
 - [ ] Ask MFEM-based applications to test the pre-release branch
@@ -809,13 +809,6 @@ configurations.
 
 ### Additional Windows smoke test
 
-We also use Appveyor to test building with the MS Visual C++ compiler in a Windows
-environment, as well as to test the CMake build. See the `.appveyor.yml` file
-and the build logs at
-[https://ci.appveyor.com/project/mfem/mfem](https://ci.appveyor.com/project/mfem/mfem).
-
-CMake is used to generate the MSVC Project files and drive the build.  A release
-and debug build is performed with a simple run of `ex1` to verify the executable.
 
 
 ### Tests at LLNL

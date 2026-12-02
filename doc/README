@@ -1,3 +1,7 @@
+This fork documents Zig package 4.10.0+cec2c875c07a (upstream v4.10 plus
+805 commits). Native MFEM reports 4.10.1 (development). See ../README.md
+for the exact upstream baseline and downstream changes.
+
                     Finite Element Discretization Library
                                    __
                        _ __ ___   / _|  ___  _ __ ___
@@ -16,8 +20,12 @@ If not already available, Doxygen can be downloaded from
 
 We recommend using version 1.9.8 or later.
 
-To build the documentation, simply type "make" in the doc/ directory. This will
-create the file CodeDocumentation.html, which can be viewed in any web browser.
+To build the documentation, run Doxygen directly in the `doc/` directory:
+
+   sed -e 's%@MFEM_SOURCE_DIR@%..%g' CodeDocumentation.conf.in > CodeDocumentation.conf
+   doxygen CodeDocumentation.conf
+
+This creates the HTML documentation under `CodeDocumentation/html/`.
 
 Alternatively, the (pre-built) documentation can be browsed directly online at
 
@@ -25,7 +33,9 @@ Alternatively, the (pre-built) documentation can be browsed directly online at
 
 Some building considerations:
 
-- To clean the (large) CodeDocumentation/ directory, type "make clean".
+- To clean the generated documentation, remove `CodeDocumentation/`,
+  `CodeDocumentation.conf`, `CodeDocumentation.html`, `undoc.log`, and
+  `warnings.log`.
 
 - On Mac OS X, the command-line executable "doxygen", required to build the code
   documentation, can be found inside the Doxygen application in

@@ -1,0 +1,27 @@
+.{
+    .name = .mfem,
+    // Upstream v4.10 plus 805 commits; see README.md for source provenance.
+    .version = "4.10.0+cec2c875c07a",
+    .minimum_zig_version = "0.17.1",
+
+    .dependencies = .{},
+
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "config",
+        "core",
+        "data",
+        "examples",
+        "miniapps",
+        "tests",
+        "README.md",
+        "INSTALL",
+        "LICENSE",
+        "NOTICE",
+        "CHANGELOG",
+        "CONTRIBUTING.md",
+    },
+
+    .fingerprint = 0x8fdbc5578405d780,
+}

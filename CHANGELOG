@@ -8,6 +8,15 @@
                                https://mfem.org
 
 
+Local Zig package: 4.10.0+cec2c875c07a
+------------------------------------
+Based on upstream commit cec2c875c07ae296f5e270cce81aa3eeb7401cea
+(December 1, 2026), 805 commits after v4.10. The upstream history below is
+retained from that commit. MFEM's native version is 4.10.1 (development);
+the Zig package identifies the last release plus the exact upstream commit.
+See README.md for source provenance and downstream changes.
+
+
 Version 4.10.1 (development)
 ============================
 

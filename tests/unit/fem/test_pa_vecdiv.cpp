@@ -127,24 +127,24 @@ TEST_CASE("VecDivPA", "[PartialAssembly][VecDivPA][GPU]")
 
    SECTION("2D")
    {
-      const auto meshs = { "../../data/inline-quad.mesh" };
-      const auto extra = { "../../data/star-q2.mesh",
-                           "../../data/star-q3.mesh",
-                           "../../data/rt-2d-q3.mesh",
-                           "../../data/periodic-square.mesh"
+      const auto meshs = { mfem::test::TestsDataPath("inline-quad.mesh") };
+      const auto extra = { mfem::test::TestsDataPath("star-q2.mesh"),
+                           mfem::test::TestsDataPath("star-q3.mesh"),
+                           mfem::test::TestsDataPath("rt-2d-q3.mesh"),
+                           mfem::test::TestsDataPath("periodic-square.mesh")
                          };
       test_pa_divergence<2>(MFEM_GENERATE_RANGES(meshs, extra), vp, sp);
    }
 
    SECTION("3D")
    {
-      const auto meshs = { "../../data/inline-hex.mesh" };
-      const auto extra = { "../../data/fichera.mesh",
-                           "../../data/beam-hex.mesh",
-                           "../../data/toroid-hex.mesh",
-                           "../../data/fichera-q2.mesh",
-                           "../../data/fichera-q3.mesh",
-                           "../../data/periodic-cube.mesh"
+      const auto meshs = { mfem::test::TestsDataPath("inline-hex.mesh") };
+      const auto extra = { mfem::test::TestsDataPath("fichera.mesh"),
+                           mfem::test::TestsDataPath("beam-hex.mesh"),
+                           mfem::test::TestsDataPath("toroid-hex.mesh"),
+                           mfem::test::TestsDataPath("fichera-q2.mesh"),
+                           mfem::test::TestsDataPath("fichera-q3.mesh"),
+                           mfem::test::TestsDataPath("periodic-cube.mesh")
                          };
       test_pa_divergence<3>(MFEM_GENERATE_RANGES(meshs, extra), vp, sp);
    }

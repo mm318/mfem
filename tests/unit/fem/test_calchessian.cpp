@@ -322,7 +322,7 @@ TEST_CASE("Laplacian",
    if (deformed) { mfem::out<<"Mesh is deformed"<<std::endl; }
    int order = 4;
 
-   Mesh mesh("../../data/" + meshName, 1, 1);
+   Mesh mesh(mfem::test::TestsDataPath(meshName), 1, 1);
    const int dim = mesh.Dimension();
 
    // Rotate mesh

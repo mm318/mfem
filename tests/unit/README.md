@@ -3,6 +3,13 @@
 This directory contains MFEM's suite of unit tests, using the
 [Catch2](https://github.com/catchorg/Catch2) unit testing framework.
 
+## Zig build
+
+Run the supported serial tests with `zig build test -Doptimize=safe`. The
+installed executables live in `zig-out/bin/tests`; the Zig build installs their
+data fixtures and configures runtime path lookup. The descriptions below also
+cover optional upstream MPI/GPU configurations that this build does not enable.
+
 ## Test executables
 
 MFEM's unit test suite includes a number of executables:

@@ -123,7 +123,7 @@ TEST_CASE("ComplexHypreParMatrix GetSystemMatrix",
    // the follow up PR #5346.
 
    // 1. Construct ComplexHypreParMatrix similar to ex25p.
-   const char mesh_file[] = "../../data/inline-quad.mesh";
+   const char mesh_file[] = mfem::test::TestsDataPath("inline-quad.mesh");
    Mesh *mesh = new Mesh(mesh_file, 1, 1);
    int dim = mesh->Dimension();
    int ref_levels = 1;

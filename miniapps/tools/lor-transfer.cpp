@@ -71,7 +71,7 @@ real_t compute_mass(GridFunction &, real_t, string, CoefficientWithOrder);
 int main(int argc, char *argv[])
 {
    // Parse command-line options.
-   const char *mesh_file = "../../data/star.mesh";
+   const char *mesh_file = mfem::test::MiniappsDataPath("star.mesh");
    int order = 3;
    int lref = order+1;
    int lorder = 0;
