@@ -572,6 +572,7 @@ pub fn build(b: *std.Build) void {
         use_simd,
     ));
     const generated_config_dir = write_files.getDirectory();
+    const c_api_sources = collectCppSourcesUnder(b, io, "c_api") catch @panic("OOM");
 
     // Install the repository data files and test fixtures used by the
     // installed examples, miniapps, and tests.
@@ -638,6 +639,35 @@ pub fn build(b: *std.Build) void {
     // zig-out layout rather than cache-only artifacts.
     const install_mfem = b.addInstallArtifact(mfem, .{});
     b.getInstallStep().dependOn(&install_mfem.step);
+
+    // Build the C wrapper library on top of the C++ MFEM library.
+    const mfem_c_api = b.addLibrary(.{
+        .name = "mfem_c_api",
+        .linkage = .static,
+        .root_module = b.createModule(.{
+            .target = target,
+            .optimize = optimize,
+            .link_libc = true,
+            .link_libcpp = true,
+        }),
+    });
+    configureMfemModule(mfem_c_api.root_module, b, generated_config_dir, arkode_dep);
+    mfem_c_api.root_module.addIncludePath(b.path("c_api"));
+    mfem_c_api.root_module.linkLibrary(mfem);
+    addSourceGroup(mfem_c_api.root_module, b, c_api_sources, cxx_flags);
+
+    // Export the public C wrapper surface as a translated Zig module so
+    // downstream packages can `@import("cmfem")` instead of relying on the
+    // deprecated `@cImport` builtin directly.
+    const cmfem_translate = b.addTranslateC(.{
+        .root_source_file = b.path("c_api/cmfem.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    const cmfem_module = cmfem_translate.addModule("cmfem");
+    cmfem_module.linkLibrary(mfem);
+    cmfem_module.linkLibrary(mfem_c_api);
+    cmfem_module.link_libcpp = true;
 
     // Build and install the serial C++ examples.
     const examples_step = b.step("examples", "Build the serial example executables into zig-out/bin/examples/cpp");

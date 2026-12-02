@@ -59,8 +59,8 @@ MFEM_CONFIG_FILE. Both core/ and config/ are include roots.
 
 Current scope
 =============
-The Zig build supports serial MFEM, its ARKODE integration, and the selected
-C++ examples, miniapps, and tests listed in build.zig.
+The Zig build supports serial MFEM, its ARKODE integration, the C API and cmfem
+Zig module, and the selected examples, miniapps, and tests listed in build.zig.
 MPI/hypre/METIS builds, MFEM GPU backends, CVODE/KINSOL integration, and other
 optional external packages are not enabled. ARKODE's Vulkan extension is a
 separate backend and does not enable MFEM's GPU backends.

@@ -82,7 +82,8 @@ upstream commit to identify its source baseline precisely.
 Downstream changes replace the Make/CMake build with Zig 0.17.1, move the
 public C++ source and headers under `core/` and C++ examples under
 `examples/cpp/`, and resolve installed runtime data paths. Agent notes are
-available in `AGENTS.md`.
+available in `AGENTS.md`. The C API and translated `cmfem` Zig module
+provide access from C and Zig.
 The upstream release history is retained in [CHANGELOG](CHANGELOG).
 
 ## Zig build and ARKODE
@@ -97,6 +98,13 @@ ARKODE **6.9.0** (shared SUNDIALS **7.9.0**) is pinned to the published
 commit and package hash in `build.zig.zon`. Its Kompute dependency is also
 pinned remotely. MFEM enables the ARKODE subset of its SUNDIALS integration;
 CVODE and KINSOL are outside this build's dependency set.
+
+The C wrappers track the upstream object layouts at this baseline. Implicit
+ODE stage-variable selection uses `CMFEM_ODESolver_SetImplicitVariableType`
+after `CMFEM_ODESolver_Init`, matching the updated MFEM solver API.
+
+The public C header is `c_api/cmfem.h`. Zig consumers can import the `cmfem`
+module exported by this package.
 
 ## License
 
