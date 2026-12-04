@@ -76,6 +76,11 @@ extern "C" {
       return cmfem::VectorRef(vector).Size();
    }
 
+   double *CMFEM_Vector_GetData(CMFEM_Vector *vector)
+   {
+      return cmfem::HostData(cmfem::VectorRef(vector));
+   }
+
    void CMFEM_Vector_Scale(CMFEM_Vector *vector, double value)
    {
       cmfem::VectorRef(vector) *= static_cast<mfem::real_t>(value);

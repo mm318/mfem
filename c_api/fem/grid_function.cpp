@@ -47,6 +47,11 @@ extern "C" {
       return cmfem::As<const mfem::GridFunction>(grid_function)->Size();
    }
 
+   double *CMFEM_GridFunction_GetData(CMFEM_GridFunction *grid_function)
+   {
+      return cmfem::HostData(*cmfem::As<mfem::GridFunction>(grid_function));
+   }
+
    void CMFEM_GridFunction_ProjectCoefficientFc(
       CMFEM_GridFunction *grid_function,
       const CMFEM_FunctionCoefficient *coefficient)

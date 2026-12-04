@@ -46,6 +46,18 @@ inline const mfem::Vector &VectorRef(const CMFEM_Vector *vector)
    return *As<const mfem::Vector>(vector);
 }
 
+// Exposes a vector's host storage as the double* used throughout the C API.
+// The host copy is marked valid and current, so device data is synchronized.
+inline double *HostData(mfem::Vector &vector)
+{
+#if defined(MFEM_USE_DOUBLE)
+   return vector.HostReadWrite();
+#else
+   MFEM_ABORT("raw data access requires a double-precision MFEM build");
+   return nullptr;
+#endif
+}
+
 inline mfem::OperatorPtr &OperatorPtrRef(CMFEM_OperatorPtr *op)
 {
    return *As<mfem::OperatorPtr>(op);

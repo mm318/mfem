@@ -16,6 +16,9 @@ void CMFEM_GridFunction_Set(CMFEM_GridFunction *grid_function,
                             int index,
                             double value);
 int CMFEM_GridFunction_Size(const CMFEM_GridFunction *grid_function);
+/* Host pointer to the Size() contiguous entries, valid until the grid function
+   is updated or destroyed. Requires a double-precision MFEM build. */
+double *CMFEM_GridFunction_GetData(CMFEM_GridFunction *grid_function);
 void CMFEM_GridFunction_ProjectCoefficientFc(
    CMFEM_GridFunction *grid_function,
    const CMFEM_FunctionCoefficient *coefficient);
