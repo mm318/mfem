@@ -23,7 +23,7 @@ Requirements
   for the pinned ARKODE/Kompute dependency chain
 
 ARKODE 6.9.0 (shared SUNDIALS 7.9.0) is fetched from published commit
- e7a36270920ec98d87f31e71db5a084e27e7f29b.
+ ae21a3911a8cb6eb9d0a042ca90f66d8dc87cdd3.
 The package manifests pin source archives by commit and Zig package hash.
 
 Quick start

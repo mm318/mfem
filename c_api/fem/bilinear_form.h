@@ -19,6 +19,12 @@ void CMFEM_BilinearForm_EnableSparseMatrixSorting(CMFEM_BilinearForm
                                                   *bilinear_form, int enable);
 void CMFEM_BilinearForm_AddDomainIntegratorDi(CMFEM_BilinearForm
                                               *bilinear_form);
+/** Adds a diffusion integrator whose quadrature points are the (p+1)^3
+    Gauss-Lobatto nodes of the form's order-p space, giving the collocated
+    spectral-element stiffness. Requires an all-hexahedral 3D mesh and a
+    fixed-order H1 space with a Gauss-Lobatto basis; aborts otherwise. */
+void CMFEM_BilinearForm_AddDomainIntegratorDiGl(CMFEM_BilinearForm
+                                                *bilinear_form);
 void CMFEM_BilinearForm_AddDomainIntegratorDiCc(
    CMFEM_BilinearForm *bilinear_form,
    const CMFEM_ConstantCoefficient *coefficient);

@@ -93,7 +93,7 @@ The default configuration builds the serial, double-precision MFEM library.
 supported executables; `zig build test` builds and runs the supported tests.
 
 ARKODE **6.9.0** (shared SUNDIALS **7.9.0**) is pinned to the published
-[`e7a36270920ec98d87f31e71db5a084e27e7f29b`](https://github.com/mm318/arkode-zig/commit/e7a36270920ec98d87f31e71db5a084e27e7f29b)
+[`ae21a3911a8cb6eb9d0a042ca90f66d8dc87cdd3`](https://github.com/mm318/arkode-zig/commit/ae21a3911a8cb6eb9d0a042ca90f66d8dc87cdd3)
 commit and package hash in `build.zig.zon`. Its Kompute dependency is also
 pinned remotely. MFEM enables the ARKODE subset of its SUNDIALS integration;
 CVODE and KINSOL are outside this build's dependency set.

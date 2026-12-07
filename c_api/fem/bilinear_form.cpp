@@ -1,5 +1,7 @@
 #include "common.hpp"
 
+#include <mutex>
+
 namespace
 {
 
@@ -59,6 +61,39 @@ extern "C" {
    {
       cmfem::As<mfem::BilinearForm>(bilinear_form)->AddDomainIntegrator(
          new mfem::DiffusionIntegrator());
+   }
+
+   void CMFEM_BilinearForm_AddDomainIntegratorDiGl(CMFEM_BilinearForm
+                                                   *bilinear_form)
+   {
+      auto *form = cmfem::As<mfem::BilinearForm>(bilinear_form);
+      const mfem::FiniteElementSpace *fes = form->FESpace();
+      const mfem::Mesh *mesh = fes->GetMesh();
+      MFEM_VERIFY(mesh->Dimension() == 3 && mesh->GetNumGeometries(3) == 1 &&
+                  mesh->HasGeometry(mfem::Geometry::CUBE),
+                  "Gauss-Lobatto diffusion requires an all-hexahedral 3D mesh");
+      const auto *fec = dynamic_cast<const mfem::H1_FECollection *>(
+                           fes->FEColl());
+      MFEM_VERIFY(fec && fec->GetBasisType() == mfem::BasisType::GaussLobatto &&
+                  !fes->IsVariableOrder(),
+                  "Gauss-Lobatto diffusion requires a fixed-order H1 space "
+                  "with a Gauss-Lobatto basis");
+      const int order = fec->GetOrder();
+
+      // Integrators keep a pointer to the rule, so the rules live for the whole
+      // program. IntegrationRules::Get builds rules lazily, so serialize it.
+      static std::mutex mutex;
+      static mfem::IntegrationRules rules(0, mfem::Quadrature1D::GaussLobatto);
+      const mfem::IntegrationRule *rule;
+      {
+         std::lock_guard<std::mutex> lock(mutex);
+         rule = &rules.Get(mfem::Geometry::CUBE, 2 * order - 1);
+      }
+      MFEM_VERIFY(rule->GetNPoints() == (order + 1) * (order + 1) * (order + 1),
+                  "Unexpected Gauss-Lobatto tensor rule size");
+      auto *integrator = new mfem::DiffusionIntegrator();
+      integrator->SetIntRule(rule);
+      form->AddDomainIntegrator(integrator);
    }
 
    void CMFEM_BilinearForm_AddDomainIntegratorDiCc(

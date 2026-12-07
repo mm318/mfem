@@ -575,6 +575,8 @@ const TestSpec = struct {
     install_name: []const u8,
     main_source: []const u8,
     extra_sources: []const []const u8 = &.{},
+    // Link the CMFEM wrapper so tests can exercise the C API.
+    link_c_api: bool = false,
 };
 
 const InstalledExecutable = struct {
@@ -802,6 +804,7 @@ pub fn build(b: *std.Build) void {
             .install_name = "unit_tests",
             .main_source = "tests/unit/unit_test_main.cpp",
             .extra_sources = unit_test_sources,
+            .link_c_api = true,
         },
         // "tests/unit/punit_test_main.cpp", // MPI
         // "tests/unit/gpu_unit_test_main.cpp", // GPU
@@ -855,6 +858,10 @@ pub fn build(b: *std.Build) void {
             sources.items,
             &.{"tests/unit"},
         );
+        if (spec.link_c_api) {
+            exe.root_module.addIncludePath(b.path("c_api"));
+            exe.root_module.linkLibrary(mfem_c_api);
+        }
         const installed = installExecutable(b, exe, "tests", spec.install_name);
         const run = b.addRunFile(installed.path);
         run.step.dependOn(&install_mfem.step);
