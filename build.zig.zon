@@ -6,8 +6,8 @@
 
     .dependencies = .{
         .arkode_zig = .{
-            .url = "https://github.com/mm318/arkode-zig/archive/2ce37417a215add9549256da878bb1113b2ac952.tar.gz",
-            .hash = "arkode_zig-6.9.0-XTfRtMIhsQBR1TnIMdgHVuTH1INq2IhsO56JIaxkm6qX",
+            .url = "https://github.com/mm318/arkode-zig/archive/52b6aaa484ed0bb49b55b697d7efbcb19df4b930.tar.gz",
+            .hash = "arkode_zig-6.9.0-XTfRtOJrsQDNjEEpjthOqgjHpL0D14aQYH03MO0Esh8r",
         },
     },
 
